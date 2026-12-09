@@ -1,6 +1,6 @@
-FROM curlimages/curl@sha256:d94d07ba9e7d6de898b6d96c1a072f6f8266c687af78a74f380087a0addf5d17 AS build
+FROM curlimages/curl@sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c AS build
 
-ARG EASYEPG_LITE_SHA="7016b30a44e77244b5648c3fe7d9bc43eb096a81"
+ARG EASYEPG_LITE_SHA="84f5ebe5a3c4be78256165d62802b9526794b683"
 
 RUN \
     echo "**** download easyepg-lite ****" && \
@@ -12,7 +12,7 @@ RUN \
     rm easyepg-lite/*.jpg && \
     rm easyepg-lite/addon.*
 
-FROM python:3.14-alpine@sha256:14558bb88225c495de95c0796c22de2c708500e48e9a6b84ce6b729d590fcb65
+FROM python:3.15-alpine@sha256:bbd1ee7fbacaa4773bb3043ab007801c98685f4b0098083e75e85b5a155e49cb
 
 RUN \
     echo "**** install dependencies ****" && \
